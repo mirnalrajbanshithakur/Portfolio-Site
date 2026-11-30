@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness Campaign // Social Engineering &amp; Training</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #101726;
+      --surface-2: #0c121d;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --sans: system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-exit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--muted);
+      font: 1.5rem/1 var(--sans);
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .project-exit:hover,
+    .project-exit:focus-visible {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+
+    .brand h1 {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    button.danger:hover {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--crit);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .val {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .val-ok { color: var(--ok); }
+    .val-warn { color: var(--warn); }
+    .val-crit { color: var(--crit); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lure-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .lure-item.active {
+      border-color: var(--accent);
+    }
+
+    .lure-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--mono);
+    }
+
+    .b-high { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .b-med { background: rgba(245, 158, 11, 0.16); color: #fde047; }
+    .b-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+
+    .lure-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .email-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .email-meta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .email-body {
+      font-size: 0.9rem;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .fake-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: underline;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .feedback-box {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.safe {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .feedback-box.teach {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .red-flags {
+      margin-top: 8px;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.83rem;
+    }
+
+    .log-list {
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .log-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <a class="project-exit" href="../../index.html" aria-label="Back to portfolio" title="Back to portfolio">&times;</a>
+        <div>
+          <h1>PHISHING AWARENESS CAMPAIGN // SAFE SIMULATION</h1>
+          <p>Harmless internal phishing exercise + short post-click micro-training for staff</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="simulateStaffBatch()">Run Staff Batch (10 Users)</button>
+        <button onclick="resetCampaign()">Reset Metrics</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="card">
+        <div class="label">Simulated Emails Sent</div>
+        <div class="val" id="mSent">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Reported to SOC</div>
+        <div class="val val-ok" id="mReported">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Safe Link Clicks</div>
+        <div class="val val-warn" id="mClicked">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Training Completed</div>
+        <div class="val" id="mTrained">0</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-title">Campaign Lure Templates</div>
+          <div id="lureList"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Campaign Activity Log</div>
+          <div class="log-list" id="activityLog"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span id="previewTag">Simulated Message Inspector</span>
+          <span class="badge b-med">TRAINING SANDBOX</span>
+        </div>
+
+        <div class="email-box">
+          <div class="email-meta" id="emailMeta"></div>
+          <div class="email-body" id="emailBody"></div>
+          <div>
+            <span class="fake-link" id="emailLink" onclick="handleSimulatedClick()"></span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="primary" onclick="handleReportEmail()">Report Suspicious Email</button>
+          <button class="danger" onclick="handleSimulatedClick()">Test Safe Click (Triggers Training)</button>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <strong id="feedbackTitle"></strong>
+          <p id="feedbackText" style="margin-top:4px;"></p>
+          <ul class="red-flags" id="feedbackFlags"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lures = [
+      {
+        id: "LURE-01",
+        title: "Urgent IT Helpdesk Password Reset",
+        risk: "HIGH",
+        from: "IT Support <it-helpdesk@corp-security-check.example>",
+        subject: "ACTION REQUIRED: Your mailbox password expires in 2 hours",
+        linkText: "https://sso-verify-portal.example/reset-session",
+        body: "Hello team member,\n\nOur automated security check flagged an unusual sign-in attempt. To prevent account lockouts and external mail forwarding rules, confirm your credentials immediately using the link below.",
+        flags: [
+          "Lookalike external domain (corp-security-check.example instead of your official company domain).",
+          "Artificial 2-hour urgency designed to rush verification.",
+          "Requests credential entry via a non-standard verification link."
+        ]
+      },
+      {
+        id: "LURE-02",
+        title: "HR Payroll & Bonus Policy Update",
+        risk: "MEDIUM",
+        from: "People & Payroll <hr-notices@payroll-docs.example>",
+        subject: "Updated Q4 Salary & Allowance Schedule (Review Required)",
+        linkText: "https://docs-share-viewer.example/q4-payroll.html",
+        body: "Hi,\n\nPlease review the updated quarterly compensation and reimbursement sheet before payroll processing closes today. Sign in with your work account to view the document.",
+        flags: [
+          "Uses an external document viewer domain rather than your internal HR portal.",
+          "Leverages high-interest payroll/compensation curiosity."
+        ]
+      },
+      {
+        id: "LURE-03",
+        title: "Vendor Invoice Overdue Notice",
+        risk: "MEDIUM",
+        from: "Accounts Receivable <billing@vendor-settlements.example>",
+        subject: "Invoice #INV-8841 Past Due — Remittance Attachment",
+        linkText: "https://invoice-portal.example/download/INV-8841",
+        body: "Dear Finance / Operations,\n\nInvoice #INV-8841 remains unpaid. Open the portal link to inspect the statement and confirm payment routing details.",
+        flags: [
+          "Generic greeting ('Dear Finance / Operations') instead of a known vendor contact.",
+          "Prompts external login or file download tied to billing pressure."
+        ]
+      }
+    ];
+
+    let activeId = lures[0].id;
+    let stats = { sent: 10, reported: 0, clicked: 0, trained: 0 };
+
+    function logEvent(text) {
+      const log = document.getElementById("activityLog");
+      const time = new Date().toTimeString().split(" ")[0];
+      const row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = `<span>${text}</span><span style="color:var(--muted);">${time}</span>`;
+      log.prepend(row);
+    }
+
+    function updateMetrics() {
+      document.getElementById("mSent").textContent = stats.sent;
+      document.getElementById("mReported").textContent = stats.reported;
+      document.getElementById("mClicked").textContent = stats.clicked;
+      document.getElementById("mTrained").textContent = stats.trained;
+    }
+
+    function renderLures() {
+      const container = document.getElementById("lureList");
+      container.innerHTML = lures.map(l => `
+        <div class="lure-item ${l.id === activeId ? "active" : ""}" onclick="selectLure('${l.id}')">
+          <div class="lure-top">
+            <span>${l.id}: ${l.title}</span>
+            <span class="badge ${l.risk === "HIGH" ? "b-high" : "b-med"}">${l.risk}</span>
+          </div>
+          <div class="lure-sub">${l.subject}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderInspector() {
+      const lure = lures.find(item => item.id === activeId) || lures[0];
+      document.getElementById("previewTag").textContent = `${lure.id} — ${lure.title}`;
+      document.getElementById("emailMeta").innerHTML = `
+        <div><strong>From:</strong> ${lure.from}</div>
+        <div><strong>Subject:</strong> ${lure.subject}</div>
+        <div><strong>Simulation Mode:</strong> Safe local exercise (no external network requests)</div>
+      `;
+      document.getElementById("emailBody").textContent = lure.body;
+      document.getElementById("emailLink").textContent = `→ ${lure.linkText}`;
+      document.getElementById("feedbackBox").className = "feedback-box";
+    }
+
+    function showTrainingFeedback(mode, lure) {
+      const box = document.getElementById("feedbackBox");
+      const title = document.getElementById("feedbackTitle");
+      const text = document.getElementById("feedbackText");
+      const flags = document.getElementById("feedbackFlags");
+
+      if (mode === "reported") {
+        box.className = "feedback-box safe show";
+        title.textContent = "Nice catch — Reported to SOC!";
+        text.textContent = "Reporting suspicious emails early lets defenders block lookalike domains and check if others received the lure. Key warning signs in this message:";
+      } else {
+        box.className = "feedback-box teach show";
+        title.textContent = "Safe Simulation Landing Page — Quick Micro-Training";
+        text.textContent = "This was a harmless training simulation. In a real attack, this page could harvest credentials or prompt malware. Review these warning signs before acting:";
+      }
+
+      flags.innerHTML = lure.flags.map(f => `<li>${f}</li>`).join("");
+    }
+
+    function selectLure(id) {
+      activeId = id;
+      renderLures();
+      renderInspector();
+    }
+
+    function handleReportEmail() {
+      const lure = lures.find(item => item.id === activeId);
+      stats.reported += 1;
+      updateMetrics();
+      showTrainingFeedback("reported", lure);
+      logEvent(`Reported ${lure.id} (${lure.title})`);
+    }
+
+    function handleSimulatedClick() {
+      const lure = lures.find(item => item.id === activeId);
+      stats.clicked += 1;
+      stats.trained += 1;
+      updateMetrics();
+      showTrainingFeedback("clicked", lure);
+      logEvent(`Safe click + micro-training on ${lure.id}`);
+    }
+
+    function simulateStaffBatch() {
+      stats.sent += 10;
+      const batchReported = Math.floor(Math.random() * 5) + 4; // 4-8 reported
+      const batchClicked = 10 - batchReported;
+      stats.reported += batchReported;
+      stats.clicked += batchClicked;
+      stats.trained += batchClicked;
+      updateMetrics();
+      logEvent(`Batch of 10: ${batchReported} reported, ${batchClicked} entered micro-training`);
+    }
+
+    function resetCampaign() {
+      stats = { sent: 10, reported: 0, clicked: 0, trained: 0 };
+      document.getElementById("activityLog").innerHTML = "";
+      document.getElementById("feedbackBox").className = "feedback-box";
+      updateMetrics();
+      logEvent("Campaign metrics reset to baseline");
+    }
+
+    renderLures();
+    renderInspector();
+    updateMetrics();
+    logEvent("Phishing awareness sandbox initialized");
+  </script>
+</body>
+</html>

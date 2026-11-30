@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Energie Clean Energy</title>
+<meta name="description" content="Concept website for a clean energy brand, with interactive 3D illustrations.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Figtree:wght@400;550;650&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<header class="wrap site-head">
+  <div class="site-brand">
+    <a class="project-exit" href="../../index.html" aria-label="Back to portfolio" title="Back to portfolio">&times;</a>
+    <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffc22e"/><path d="M23 6 11 22h8l-2 12 12-17h-8z" fill="#0f2540"/></svg>Energie</a>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="explore.html">3D studies</a>
+    <a class="btn small" href="index.html#estimate">Estimate my roof</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Power that follows the sun.</h1>
+      <p class="lead">Energie brings rooftop solar, small wind and battery storage together for one home. Drag through the day to see where the power comes from and where it goes.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#estimate">Estimate my roof</a>
+        <a class="btn ghost" href="explore.html">Explore the 3D art</a>
+      </div>
+    </div>
+    <div class="sim">
+      <div class="sky" id="sky">
+        <canvas id="island" tabindex="0" role="img" aria-label="3D model of a home with solar panels, wind turbines, a battery and an electric car. Arrow keys rotate it."></canvas>
+        <div class="clock" id="clock">10:30</div>
+        <div class="hint">Drag to rotate</div>
+      </div>
+      <div class="console">
+        <div class="timeline">
+          <label for="hour">Time of day</label>
+          <button type="button" class="btn small" id="play">Play day</button>
+          <input type="range" id="hour" min="0" max="24" step="0.25" value="10.5">
+        </div>
+        <dl class="readouts">
+          <div><dt>Solar</dt><dd id="r-solar"></dd></div>
+          <div><dt>Wind</dt><dd id="r-wind"></dd></div>
+          <div><dt>Home use</dt><dd id="r-use"></dd></div>
+          <div><dt>Battery</dt><dd id="r-battery"></dd></div>
+          <div><dt id="r-grid-label">Grid</dt><dd id="r-grid"></dd></div>
+        </dl>
+        <p class="sim-note">Simulated clear day for an example home with a 13.5 kWh battery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="solutions">
+    <div class="head"><h2>Four ways to make and keep power</h2><p class="lead">Start with one and add the others when your home needs them.</p></div>
+    <div class="solutions">
+    <article class="solution">
+      <figure><canvas data-scene="solar" data-style="daylight" data-hour="10.5" width="880" height="620" role="img" aria-label="3D illustration: solar roofs and trackers"></canvas></figure>
+      <h3>Solar roofs and trackers</h3>
+      <p>Panels make the most power around midday. Trackers lean with the sun to widen that peak.</p>
+      <a href="explore.html">See it in 3D studies</a>
+    </article>
+    <article class="solution">
+      <figure><canvas data-scene="wind" data-style="daylight" data-hour="10.5" width="880" height="620" role="img" aria-label="3D illustration: small wind"></canvas></figure>
+      <h3>Small wind</h3>
+      <p>A turbine keeps producing after dark and through grey weeks, on sites with enough open wind.</p>
+      <a href="explore.html">See it in 3D studies</a>
+    </article>
+    <article class="solution">
+      <figure><canvas data-scene="storage" data-style="daylight" data-hour="10.5" width="880" height="620" role="img" aria-label="3D illustration: home battery"></canvas></figure>
+      <h3>Home battery</h3>
+      <p>Store the midday surplus and spend it in the evening, when a home usually draws the most.</p>
+      <a href="explore.html">See it in 3D studies</a>
+    </article>
+    <article class="solution">
+      <figure><canvas data-scene="charging" data-style="daylight" data-hour="10.5" width="880" height="620" role="img" aria-label="3D illustration: solar car charging"></canvas></figure>
+      <h3>Solar car charging</h3>
+      <p>A carport roof feeds the charger below, so daytime parking turns into driving range.</p>
+      <a href="explore.html">See it in 3D studies</a>
+    </article>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="head"><h2>From roof to running</h2></div>
+    <ol class="steps">
+      <li><h3>Survey the site</h3><p>Measure roof area, shade, wind exposure and a year of electricity bills.</p></li>
+      <li><h3>Design and install</h3><p>Size the panels and battery to the way the home uses power, then fit and certify them.</p></li>
+      <li><h3>Run and watch</h3><p>Follow production, storage and grid use hour by hour, and shift heavy loads to sunny times.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" id="estimate">
+    <div class="head"><h2>What could your roof make?</h2><p class="lead">Move the sliders for a first estimate of yearly solar output.</p></div>
+    <div class="estimator">
+      <div class="fields">
+      <div class="field">
+        <label for="area">Usable roof area<output id="area-out" for="area"></output></label>
+        <input type="range" id="area" min="10" max="120" step="1" value="30">
+        <small>Unshaded space that can hold panels</small>
+      </div>
+      <div class="field">
+        <label for="sun">Peak sun hours<output id="sun-out" for="sun"></output></label>
+        <input type="range" id="sun" min="2.5" max="6.5" step="0.1" value="4.2">
+        <small>A yearly average that depends on where you live</small>
+      </div>
+      <div class="field">
+        <label for="use">Yearly electricity use<output id="use-out" for="use"></output></label>
+        <input type="range" id="use" min="1500" max="15000" step="100" value="7000">
+        <small>Add up twelve months of bills</small>
+      </div>
+      <div class="field">
+        <label for="factor">Grid carbon intensity<output id="factor-out" for="factor"></output></label>
+        <input type="range" id="factor" min="0" max="1" step="0.01" value="0.4">
+        <small>Check the figure for your local grid</small>
+      </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div><div class="big" id="yield"></div><div>kWh a year, estimated</div></div>
+        <dl>
+          <div><dt>Panels</dt><dd id="panels"></dd></div>
+          <div><dt>System size</dt><dd id="size"></dd></div>
+          <div><dt>Yearly use matched</dt><dd id="cover"></dd></div>
+          <div><dt>CO₂ avoided a year</dt><dd id="co2"></dd></div>
+        </dl>
+        <p>Assumes 400 W panels of 1.9 m² and an 80% performance ratio. Yearly matching ignores timing, and a site survey will change these figures.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffc22e"/><path d="M23 6 11 22h8l-2 12 12-17h-8z" fill="#0f2540"/></svg>Energie</a><p>Energie is a concept brand made for a design exploration. It does not sell products or services.</p></div>
+    <p>All 3D art is generated in the browser from code.</p>
+  </div>
+</footer>
+<script src="js/engine/math.js"></script>
+<script src="js/engine/geometry.js"></script>
+<script src="js/engine/node.js"></script>
+<script src="js/engine/renderer.js"></script>
+<script src="js/engine/styles.js"></script>
+<script src="js/engine/stage.js"></script>
+<script src="js/scenes/parts.js"></script>
+<script src="js/scenes/island.js"></script>
+<script src="js/scenes/turbine.js"></script>
+<script src="js/scenes/solar.js"></script>
+<script src="js/scenes/storage.js"></script>
+<script src="js/scenes/charging.js"></script>
+<script src="js/scenes/hydro.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/simulation.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/estimator.js"></script>
+</body>
+</html>

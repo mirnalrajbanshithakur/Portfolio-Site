@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Hardening Audit // Nmap, Firewall &amp; CIS Controls</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <a class="project-exit" href="../../index.html" aria-label="Back to portfolio" title="Back to portfolio">&times;</a>
+        <div>
+          <h1>NETWORK HARDENING AUDIT // OFFICE LAN</h1>
+          <p>Scope: <code>192.168.10.0/24</code> · Nmap Service Scan · Firewall Rules · CIS Controls</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="runAuditScan()">Re-Run Nmap &amp; Rule Audit</button>
+        <button onclick="exportAuditJson()">Export Audit JSON</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="card">
+        <div class="label">Open / Risky Ports</div>
+        <div class="val c-high" id="mOpenPorts">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Firewall &amp; Default Gaps</div>
+        <div class="val c-med" id="mGaps">0</div>
+      </div>
+      <div class="card">
+        <div class="label">Hardening Score</div>
+        <div class="val c-ok" id="mScore">0%</div>
+      </div>
+      <div class="card">
+        <div class="label">CIS Checklist Done</div>
+        <div class="val" id="mChecklist">0 / 0</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="section-title">
+            <span>Nmap Port &amp; Firewall Findings</span>
+            <select id="severityFilter" onchange="renderFindings()">
+              <option value="ALL">All Severities</option>
+              <option value="HIGH">High</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="LOW">Low</option>
+            </select>
+          </div>
+          <div id="findingsList"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-title">
+            <span>Recurring Hardening Checklist (CIS Controls)</span>
+            <button class="mini-btn" onclick="resetChecklist()">Reset</button>
+          </div>
+          <div id="checklistContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Audit Log</div>
+          <div class="log-box" id="auditLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

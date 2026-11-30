@@ -1,0 +1,60 @@
+/* Landing page */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: stretch; padding-block: 12px 0; }
+.hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.sim { min-width: 0; background: var(--surface); border-radius: calc(var(--radius) + 8px); padding: 8px; }
+.sky { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 5 / 4; max-width: 100%; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.sky canvas:active { cursor: grabbing; }
+.clock { position: absolute; left: 20px; top: 16px; font: 700 clamp(1.8rem, 3.4vw, 2.7rem) var(--display); font-variant-numeric: tabular-nums; color: #0f2540; pointer-events: none; }
+.sky.dark .clock, .sky.dark .hint { color: #eef4fb; }
+.hint { position: absolute; right: 18px; bottom: 12px; font-size: .85rem; color: #0f2540; pointer-events: none; }
+.console { padding: 14px 14px 8px; display: grid; gap: 14px; }
+.timeline { display: flex; align-items: center; gap: 14px; }
+.timeline label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.timeline .btn { min-width: 104px; }
+.readouts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); padding-top: 12px; gap: 12px; }
+.readouts div { min-width: 0; }
+.readouts dt { font-size: .85rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 1.35rem var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-note { font-size: .85rem; color: var(--muted); }
+
+section.block { padding-top: clamp(72px, 10vw, 140px); }
+.head { display: grid; gap: 14px; margin-bottom: 36px; }
+.solutions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.solution { background: var(--surface); border-radius: var(--radius); padding: 8px 8px 24px; display: flex; flex-direction: column; gap: 12px; }
+.solution figure { margin: 0; border-radius: calc(var(--radius) - 6px); overflow: hidden; }
+.solution canvas { display: block; width: 100%; height: auto; }
+.solution h3, .solution p, .solution a { margin-inline: 18px; }
+.solution p { color: var(--muted); }
+.solution a { color: var(--blue); font-weight: 600; align-self: flex-start; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); counter-reset: step; }
+.steps li { counter-increment: step; border-top: 3px solid var(--ink); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+.steps li::before { content: counter(step); font: 750 3rem/1 var(--display); color: var(--leaf); }
+.steps p { color: var(--muted); }
+
+.estimator { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); background: var(--surface); border-radius: calc(var(--radius) + 6px); overflow: hidden; }
+.fields { padding: clamp(22px, 3.5vw, 44px); display: grid; gap: 24px; }
+.field label { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.field output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.field small { color: var(--muted); display: block; }
+.result { background: var(--band); color: var(--on-band); padding: clamp(22px, 3.5vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.result .big { font: 750 clamp(3rem, 6vw, 4.8rem)/1 var(--display); color: var(--sun); font-variant-numeric: tabular-nums; }
+.result dl { margin: 0; display: grid; }
+.result dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #ffffff26; }
+.result dt { color: var(--band-muted); }
+.result dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.result p { font-size: .88rem; color: var(--band-muted); }
+
+@media (max-width: 960px) {
+  .hero, .estimator { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .solutions { grid-template-columns: minmax(0, 1fr); }
+  .sky { aspect-ratio: 1 / 1; }
+  .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readouts div:last-child { grid-column: 1 / -1; }
+  .hint { display: none; }
+}

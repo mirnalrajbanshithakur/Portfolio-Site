@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1118">
+  <meta name="description" content="PHP database admin panel for portfolio projects, contact messages, and user credentials.">
+  <title>Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link type="image/x-icon" href="https://cdn.phenompeople.com/CareerConnectResources/MAMCGLOBAL/en_global/desktop/assets/images/favicon.ico?v=1767881668803" rel="icon" data-ph-id="ph-page-element-page31-I873jU" /><link href="https://cdn.phenompeople.com/CareerConnectResources/MAMCGLOBAL/en_global/desktop/assets/images/180x180-apple-touch-icon.png?v=1768240355489" rel="apple-touch-icon" sizes="180x180" /><link href="https://cdn.phenompeople.com/CareerConnectResources/MAMCGLOBAL/en_global/desktop/assets/images/167x167-apple-touch-icon.png?v=1768240355489" rel="apple-touch-icon" sizes="167x167" /><link href="https://cdn.phenompeople.com/CareerConnectResources/MAMCGLOBAL/en_global/desktop/assets/images/apple-touch-icon.png?v=1768240355489" rel="shortcut icon" /><link href="https://cdn.phenompeople.com/CareerConnectResources/MAMCGLOBAL/en_global/desktop/assets/images/touch-icon-iphone.png?v=1768240355489" rel="apple-touch-icon" /><link href="https://cdn.phenompeople.com/CareerConnectResources/MAMCGLOBAL/en_global/desktop/assets/images/152x152-apple-touch-icon.png?v=1768240355489" rel="apple-touch-icon" sizes="152x152" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1118;
+      --panel: #111b25;
+      --panel-2: #16232f;
+      --line: #22344a;
+      --fg: #e3ecf3;
+      --muted: #8da2b5;
+      --ice: #7cc8ff;
+      --amber: #ffb340;
+      --ok: #5fd9a6;
+      --danger: #ff7b78;
+      --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+      --body: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--body); }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .layout { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+    .sidebar { display: flex; flex-direction: column; padding: 24px 16px; border-right: 1px solid var(--line); background: #0d161f; }
+    .brand { display: flex; align-items: center; gap: 11px; margin: 0 8px 32px; font: 700 17px var(--display); letter-spacing: .04em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(124,200,255,.4); border-radius: 9px; color: var(--ice); background: rgba(124,200,255,.08); }
+    .brand small { display: block; color: var(--muted); font: 10px var(--mono); letter-spacing: .14em; }
+    .nav-label { margin: 0 10px 10px; color: #647a8d; font: 10px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid transparent; border-radius: 6px; color: var(--muted); background: transparent; text-align: left; cursor: pointer; }
+    .nav button:hover, .nav button.active { color: var(--fg); border-color: var(--line); background: var(--panel); }
+    .nav button.active { box-shadow: inset 2px 0 var(--ice); }
+    .nav-left { display: flex; align-items: center; gap: 11px; }
+    .nav-icon { width: 18px; color: var(--ice); text-align: center; font: 14px var(--mono); }
+    .nav-badge { padding: 1px 6px; border-radius: 99px; background: rgba(124,200,255,.12); color: var(--ice); font: 10px var(--mono); }
+    .side-bottom { margin-top: auto; }
+    .connection { margin: 24px 4px 16px; padding: 13px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+    .connection b { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .connection p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px rgba(95,217,166,.55); }
+    .back-link { display: block; padding: 10px 12px; color: var(--muted); font-size: 12px; }
+    .back-link:hover { color: var(--fg); }
+    main { min-width: 0; }
+    .topbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(20px, 4vw, 48px); border-bottom: 1px solid var(--line); background: rgba(10,17,24,.88); }
+    .breadcrumb { color: var(--muted); font: 12px var(--mono); }
+    .breadcrumb strong { color: var(--fg); font-weight: 500; }
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mode { padding: 5px 9px; border: 1px solid rgba(95,217,166,.35); border-radius: 4px; color: var(--ok); background: rgba(95,217,166,.07); font: 10px var(--mono); letter-spacing: .08em; }
+    .user-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font-size: 12px; }
+    .avatar { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--ice); background: rgba(124,200,255,.12); font: 11px var(--mono); }
+    .content { width: min(1320px, 100%); margin: 0 auto; padding: 32px clamp(20px, 4vw, 48px) 48px; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .heading-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .eyebrow { color: var(--amber); font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 5px 0 5px; font: 600 clamp(26px, 4vw, 36px)/1.1 var(--display); letter-spacing: -.02em; }
+    .page-heading p { margin: 0; color: var(--muted); }
+    .button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 5px; color: var(--fg); background: var(--panel); cursor: pointer; transition: border-color .2s, transform .2s; }
+    .button:hover { transform: translateY(-1px); border-color: var(--ice); }
+    .button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .button.primary { border-color: var(--amber); color: #1a1204; background: var(--amber); font-weight: 600; }
+    .button.primary:hover { border-color: #ffc566; background: #ffc566; }
+    .button.danger { color: var(--danger); }
+    .button.danger:hover { border-color: var(--danger); }
+    .button.small { min-height: 30px; padding: 4px 9px; font-size: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat { min-width: 0; padding: 17px 18px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
+    .stat-icon { color: var(--ice); font: 15px var(--mono); }
+    .stat strong { display: block; margin-top: 8px; font: 600 26px/1.2 var(--display); }
+    .stat-note { margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .panel { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); overflow: hidden; margin-bottom: 18px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; padding: 16px 19px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font: 600 17px var(--display); }
+    .panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .table-tools { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .control { min-height: 36px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--fg); background: #0d161f; }
+    .control::placeholder { color: #647a8d; }
+    textarea.control { min-height: 92px; resize: vertical; }
+    .search { width: min(230px, 100%); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 11px 16px; color: #8297a9; background: #0e1821; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 13px 16px; border-top: 1px solid rgba(34,52,74,.72); color: #c8d5df; vertical-align: middle; }
+    tbody tr:hover { background: rgba(124,200,255,.035); }
+    .record-name { color: var(--fg); font-weight: 500; }
+    .record-sub { color: var(--muted); font-size: 12px; max-width: 340px; white-space: normal; }
+    .record-id, .table-name, .date { color: var(--muted); font: 11px var(--mono); white-space: nowrap; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .chip { padding: 2px 7px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel-2); color: #b7c8d6; font: 11px var(--mono); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid rgba(95,217,166,.25); border-radius: 20px; color: var(--ok); background: rgba(95,217,166,.07); font: 10px var(--mono); white-space: nowrap; }
+    .badge::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
+    .badge.pending, .badge.draft { border-color: rgba(255,179,64,.25); color: var(--amber); background: rgba(255,179,64,.07); }
+    .badge.disabled, .badge.archived { border-color: rgba(255,123,120,.25); color: var(--danger); background: rgba(255,123,120,.07); }
+    .badge.role-admin { border-color: rgba(124,200,255,.35); color: var(--ice); background: rgba(124,200,255,.09); }
+    .row-actions { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+    .empty { padding: 34px 16px; color: var(--muted); text-align: center; }
+    .table-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .schema-list, .activity-list { display: grid; }
+    .schema-row, .activity-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 17px; border-bottom: 1px solid rgba(34,52,74,.72); }
+    .schema-row:last-child, .activity-row:last-child { border-bottom: 0; }
+    .schema-row code { color: var(--ice); font: 12px var(--mono); }
+    .schema-row span, .activity-row span { color: var(--muted); font-size: 11px; }
+    .activity-row { justify-content: flex-start; }
+    .activity-mark { flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--ice); }
+    .activity-copy { min-width: 0; }
+    .activity-copy b { display: block; color: #c8d5df; font-size: 12px; font-weight: 500; }
+    .activity-copy span { display: block; margin-top: 2px; font: 10px var(--mono); }
+    dialog { width: min(520px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 9px; color: var(--fg); background: var(--panel); box-shadow: 0 24px 80px #0009; }
+    dialog::backdrop { background: rgba(2,7,12,.76); backdrop-filter: blur(3px); }
+    #maintenance-dialog { width: min(430px, calc(100% - 32px)); text-align: center; }
+    #maintenance-dialog .dialog-head { justify-content: flex-end; border-bottom: 0; padding-bottom: 0; }
+    .maintenance-body { display: grid; justify-items: center; gap: 12px; padding: 8px 28px 28px; }
+    .maintenance-mark { display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid rgba(255,179,64,.45); border-radius: 50%; color: var(--amber); background: rgba(255,179,64,.08); font: 700 26px var(--mono); }
+    .maintenance-body h2 { margin: 4px 0 0; font: 600 22px var(--display); }
+    .maintenance-body p { margin: 0; color: var(--muted); }
+    .maintenance-body .button { min-width: 120px; margin-top: 6px; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font: 600 18px var(--display); }
+    .icon-button { border: 0; color: var(--muted); background: transparent; font-size: 20px; cursor: pointer; }
+    .form-body { display: grid; gap: 13px; padding: 20px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-body label { display: grid; gap: 6px; color: #c4d2dd; font-size: 12px; }
+    .form-body .control { width: 100%; }
+    .field-hint { color: var(--muted); font-size: 11px; }
+    .form-error { margin: 0; color: var(--danger); font-size: 12px; min-height: 16px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 9px; padding-top: 4px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 50; max-width: min(380px, calc(100vw - 40px)); padding: 12px 16px; border: 1px solid rgba(95,217,166,.35); border-radius: 6px; color: var(--ok); background: #111b25; box-shadow: 0 8px 30px #0006; }
+    .toast.error { border-color: rgba(255,123,120,.45); color: var(--danger); }
+    .auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 35%, rgba(22,35,47,.8), transparent 60%), var(--bg); }
+    .auth-card { width: min(440px, 100%); padding: 28px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); box-shadow: 0 24px 80px #0005; }
+    .auth-brand { margin: 0 0 24px; }
+    .auth-card h1 { margin: 7px 0 8px; font-size: 28px; }
+    .auth-card > p { margin: 0 0 20px; color: var(--muted); }
+    .auth-form { display: grid; gap: 13px; }
+    .auth-form label { display: grid; gap: 6px; color: #c4d2dd; font-size: 12px; }
+    .auth-form .control { width: 100%; }
+    .auth-submit { width: 100%; margin-top: 4px; }
+    .auth-message { min-height: 20px; margin: 12px 0 0; color: var(--danger); font-size: 12px; }
+    .auth-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 215px minmax(0, 1fr); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lower-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { margin: 0 4px 12px; }
+      .sidebar > .nav-label, .side-bottom { display: none; }
+      .nav { display: flex; gap: 5px; overflow-x: auto; }
+      .nav button { flex: 0 0 auto; width: auto; padding: 8px 10px; font-size: 12px; }
+      .topbar { min-height: 58px; padding: 10px 18px; }
+      .content { padding: 24px 16px 36px; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .stats { gap: 9px; }
+      .stat { padding: 13px; }
+      .stat strong { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <section class="auth-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>DATABASE<small>ADMIN PANEL</small></span>
+      </a>
+      <div class="eyebrow" id="auth-eyebrow">Restricted Workspace</div>
+      <h1 id="login-title">Admin sign in</h1>
+      <p id="auth-subtitle">Sign in with your database user credentials to manage projects and accounts.</p>
+
+      <form class="auth-form" id="login-form">
+        <label for="login-identifier">Username or email
+          <input class="control" id="login-identifier" name="identifier" autocomplete="username" required placeholder="email">
+        </label>
+        <label for="login-password">Password
+          <input class="control" id="login-password" name="password" type="password" autocomplete="current-password" required required placeholder="Abc@1234">
+        </label>
+        <button class="button primary auth-submit" id="login-submit" type="submit">Sign in</button>
+      </form>
+
+      <form class="auth-form" id="setup-form" hidden>
+        <label for="setup-name">Full name
+          <input class="control" id="setup-name" name="full_name" required maxlength="100" value="Mirnal Chaudhary" placeholder="Mirnal Chaudhary">
+        </label>
+        <label for="setup-username">Username
+          <input class="control" id="setup-username" name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]{3,40}" value="mirnal" placeholder="mirnal">
+        </label>
+        <label for="setup-email">Email address
+          <input class="control" id="setup-email" name="email" type="email" required maxlength="150" value="mirnalrajbanshithakur@outlook.com" placeholder="mirnalrajbanshithakur@outlook.com">
+        </label>
+        <label for="setup-password">Password (min 8 characters)
+          <input class="control" id="setup-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <label for="setup-confirm">Confirm password
+          <input class="control" id="setup-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <button class="button primary auth-submit" id="setup-submit" type="submit">Create admin credentials</button>
+      </form>
+
+      <p class="auth-message" id="login-message" role="status" aria-live="polite"></p>
+      <p class="auth-note" id="auth-note">Credentials are verified by PHP and stored as salted hashes in the database.</p>
+    </div>
+  </section>
+
+  <div class="layout" id="admin-app" hidden>
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>DATABASE<small>ADMIN PANEL</small></span>
+      </a>
+      <p class="nav-label">Workspace</p>
+      <nav class="nav" id="admin-nav">
+        <button type="button" class="active" data-view="overview"><span class="nav-left"><span class="nav-icon" aria-hidden="true">▦</span>Overview</span></button>
+        <button type="button" data-view="projects"><span class="nav-left"><span class="nav-icon" aria-hidden="true">▤</span>Projects</span><span class="nav-badge" id="nav-projects-count">0</span></button>
+        <button type="button" data-view="users"><span class="nav-left"><span class="nav-icon" aria-hidden="true">◈</span>Users &amp; Credentials</span><span class="nav-badge" id="nav-users-count">0</span></button>
+        <button type="button" data-view="messages"><span class="nav-left"><span class="nav-icon" aria-hidden="true">✉</span>Messages</span><span class="nav-badge" id="nav-messages-count">0</span></button>
+        <button type="button" data-view="activity"><span class="nav-left"><span class="nav-icon" aria-hidden="true">◷</span>Activity</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="connection">
+          <b><i class="dot" aria-hidden="true"></i> <span id="db-engine-label">PHP Database</span></b>
+          <p id="db-engine-note">Connected to live PHP backend.</p>
+        </div>
+        <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">Workspace / <strong id="breadcrumb-view">Overview</strong></div>
+        <div class="top-right">
+          <span class="mode" id="db-mode-badge">PHP · DB ONLINE</span>
+          <span class="user-pill">
+            <span class="avatar" id="admin-avatar" aria-hidden="true">AD</span>
+            <span id="signed-user-label">Admin</span>
+          </span>
+          <button class="button small" id="change-my-password" type="button">Change password</button>
+          <button class="button small" id="signout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">Database workspace</div>
+            <h1 id="page-title">Portfolio &amp; Credentials Manager</h1>
+            <p id="page-subtitle">Add or edit portfolio projects, manage user credentials, and review contact messages.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button" id="add-user-btn" type="button" hidden>+ Add user credentials</button>
+            <button class="button primary" id="add-project-btn" type="button">+ Add project</button>
+          </div>
+        </div>
+
+        <section class="stats" id="stats-section" aria-label="Database summary">
+          <article class="stat"><div class="stat-top"><span>Portfolio projects</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong id="stat-projects">00</strong><div class="stat-note" id="stat-projects-note">Active on live site</div></article>
+          <article class="stat"><div class="stat-top"><span>User accounts</span><span class="stat-icon" aria-hidden="true">◈</span></div><strong id="stat-users">00</strong><div class="stat-note">Authenticated DB credentials</div></article>
+          <article class="stat"><div class="stat-top"><span>Pending messages</span><span class="stat-icon" aria-hidden="true">✉</span></div><strong id="stat-messages">00</strong><div class="stat-note">From website contact form</div></article>
+          <article class="stat"><div class="stat-top"><span>Database engine</span><span class="stat-icon" aria-hidden="true">◉</span></div><strong id="stat-driver" style="color:var(--ok)">PHP</strong><div class="stat-note" id="stat-activity-note">Session active</div></article>
+        </section>
+
+        <!-- PROJECTS PANEL -->
+        <section class="panel" id="panel-projects" aria-labelledby="projects-panel-title">
+          <div class="panel-head">
+            <div><h2 id="projects-panel-title">Projects (project_records)</h2><p>Projects marked Active appear immediately on the public portfolio website.</p></div>
+            <div class="table-tools">
+              <input class="control search" id="project-search-admin" type="search" placeholder="Search projects..." aria-label="Search projects">
+              <select class="control" id="project-status-filter" aria-label="Filter projects by status">
+                <option value="all">All statuses</option>
+                <option value="Active">Active</option>
+                <option value="Draft">Draft</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">Category &amp; Type</th>
+                  <th scope="col">Tags</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Updated</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="project-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span id="project-result-count" aria-live="polite"></span><span>Synced with <code>api/projects.php</code></span></div>
+        </section>
+
+        <!-- USERS & CREDENTIALS PANEL -->
+        <section class="panel" id="panel-users" aria-labelledby="users-panel-title">
+          <div class="panel-head">
+            <div><h2 id="users-panel-title">Users &amp; Credentials (users)</h2><p id="users-panel-desc">Create user logins, assign roles, or update passwords.</p></div>
+            <div class="table-tools">
+              <input class="control search" id="user-search-admin" type="search" placeholder="Search users..." aria-label="Search users">
+              <button class="button primary small" id="add-user-inline" type="button" hidden>+ Add user</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">User</th>
+                  <th scope="col">Username / Email</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Last login</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="user-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span id="user-result-count" aria-live="polite"></span><span>Passwords hashed with PHP <code>password_hash()</code></span></div>
+        </section>
+
+        <!-- CONTACT MESSAGES PANEL -->
+        <section class="panel" id="panel-messages" aria-labelledby="messages-panel-title" hidden>
+          <div class="panel-head">
+            <div><h2 id="messages-panel-title">Contact Messages (contact_messages)</h2><p>Enquiries saved from the website contact form.</p></div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Sender</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Received</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="message-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span id="message-result-count" aria-live="polite"></span><span>Stored in <code>contact_messages</code></span></div>
+        </section>
+
+        <!-- LOWER OVERVIEW GRID / ACTIVITY -->
+        <div class="lower-grid" id="panel-lower">
+          <section class="panel" id="panel-schema" aria-labelledby="tables-title">
+            <div class="panel-head"><div><h2 id="tables-title">Database Tables</h2><p>Live PHP PDO schema</p></div></div>
+            <div class="schema-list">
+              <div class="schema-row"><code>project_records</code><span>Portfolio projects shown on index.html</span></div>
+              <div class="schema-row"><code>users</code><span>User login credentials, roles &amp; hashes</span></div>
+              <div class="schema-row"><code>contact_messages</code><span>Website contact form submissions</span></div>
+              <div class="schema-row"><code>activity_logs</code><span>Admin &amp; editor audit trail</span></div>
+            </div>
+          </section>
+          <section class="panel" id="panel-activity" aria-labelledby="activity-title">
+            <div class="panel-head"><div><h2 id="activity-title">Recent Activity</h2><p>Latest database changes</p></div></div>
+            <div class="activity-list" id="activity-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT PROJECT DIALOG -->
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form">
+      <div class="dialog-head">
+        <h2 id="project-dialog-title">Add project</h2>
+        <button class="icon-button" type="button" data-close-dialog="project-dialog" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="form-body">
+        <input type="hidden" id="project-id" name="id">
+        <label for="project-title">Project title
+          <input class="control" id="project-title" name="title" maxlength="120" required placeholder="e.g. Home SOC Lab">
+        </label>
+        <div class="form-grid-2">
+          <label for="project-category">Focus category
+            <input class="control" id="project-category" name="category" list="category-options" required pattern="[a-z0-9_-]{2,40}" placeholder="detection">
+            <datalist id="category-options">
+              <option value="detection"></option>
+              <option value="testing"></option>
+              <option value="awareness"></option>
+              <option value="defence"></option>
+              <option value="networking"></option>
+              <option value="design"></option>
+            </datalist>
+          </label>
+          <label for="project-type">Type badge
+            <input class="control" id="project-type" name="type_label" maxlength="80" required placeholder="e.g. Detection · Lab">
+          </label>
+        </div>
+        <label for="project-description">Description
+          <textarea class="control" id="project-description" name="description" required placeholder="Describe the security problem, method, and outcome..."></textarea>
+        </label>
+        <div class="form-grid-2">
+          <label for="project-tags">Tags (comma separated)
+            <input class="control" id="project-tags" name="tags" placeholder="SIEM, Sysmon, Alert rules">
+          </label>
+          <label for="project-status">Visibility status
+            <select class="control" id="project-status" name="status">
+              <option value="Active">Active (live on website)</option>
+              <option value="Draft">Draft (hidden)</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </label>
+        </div>
+        <label for="project-url">Write-up or repository URL (optional)
+          <input class="control" id="project-url" name="project_url" maxlength="255" placeholder="https://github.com/...">
+        </label>
+        <p class="form-error" id="project-form-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" type="button" data-close-dialog="project-dialog">Cancel</button>
+          <button class="button primary" id="project-submit-btn" type="submit">Save project</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ADD / EDIT USER & CREDENTIALS DIALOG -->
+  <dialog id="user-dialog" aria-labelledby="user-dialog-title">
+    <form id="user-form">
+      <div class="dialog-head">
+        <h2 id="user-dialog-title">Add user credentials</h2>
+        <button class="icon-button" type="button" data-close-dialog="user-dialog" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="form-body">
+        <input type="hidden" id="user-id" name="id">
+        <label for="user-fullname">Full name
+          <input class="control" id="user-fullname" name="full_name" maxlength="100" required placeholder="e.g. Mirnal Chaudhary">
+        </label>
+        <div class="form-grid-2">
+          <label for="user-username">Username
+            <input class="control" id="user-username" name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]{3,40}" placeholder="mirnal.sec">
+          </label>
+          <label for="user-email">Email address
+            <input class="control" id="user-email" name="email" type="email" maxlength="150" required placeholder="user@example.com">
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label for="user-role">Role
+            <select class="control" id="user-role" name="role">
+              <option value="editor">Editor (manage projects &amp; messages)</option>
+              <option value="admin">Admin (full access + users)</option>
+            </select>
+          </label>
+          <label for="user-status">Account status
+            <select class="control" id="user-status" name="status">
+              <option value="Active">Active</option>
+              <option value="Disabled">Disabled</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label for="user-password">Password
+            <input class="control" id="user-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Min 8 characters">
+          </label>
+          <label for="user-password-confirm">Confirm password
+            <input class="control" id="user-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repeat password">
+          </label>
+        </div>
+        <span class="field-hint" id="user-password-hint">Enter a password (at least 8 characters) for this user's login credentials.</span>
+        <p class="form-error" id="user-form-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" type="button" data-close-dialog="user-dialog">Cancel</button>
+          <button class="button primary" id="user-submit-btn" type="submit">Save user</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- CHANGE OWN PASSWORD DIALOG -->
+  <dialog id="password-dialog" aria-labelledby="password-dialog-title">
+    <form id="password-form">
+      <div class="dialog-head">
+        <h2 id="password-dialog-title">Change my password</h2>
+        <button class="icon-button" type="button" data-close-dialog="password-dialog" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="form-body">
+        <label for="my-current-password">Current password
+          <input class="control" id="my-current-password" type="password" autocomplete="current-password" required>
+        </label>
+        <label for="my-new-password">New password (min 8 characters)
+          <input class="control" id="my-new-password" type="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <label for="my-confirm-password">Confirm new password
+          <input class="control" id="my-confirm-password" type="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <p class="form-error" id="password-form-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="button" type="button" data-close-dialog="password-dialog">Cancel</button>
+          <button class="button primary" type="submit">Update password</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MAINTENANCE NOTICE -->
+  <dialog id="maintenance-dialog" aria-labelledby="maintenance-dialog-title">
+    <div class="dialog-head">
+      <button class="icon-button" type="button" data-close-dialog="maintenance-dialog" aria-label="Close maintenance notice">&times;</button>
+    </div>
+    <div class="maintenance-body">
+      <div class="maintenance-mark" aria-hidden="true">!</div>
+      <h2 id="maintenance-dialog-title">This Admin Panel is Under Maintenance</h2>
+      <p>Please check back later.</p>
+      <button class="button primary" type="button" data-close-dialog="maintenance-dialog">OK</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var state = {
+        csrfToken: "",
+        user: null,
+        dbDriver: "sqlite",
+        view: "overview",
+        projects: [],
+        users: [],
+        messages: [],
+        activity: []
+      };
+
+      var loginScreen = document.getElementById("login-screen");
+      var adminApp = document.getElementById("admin-app");
+      var loginForm = document.getElementById("login-form");
+      var setupForm = document.getElementById("setup-form");
+      var loginMessage = document.getElementById("login-message");
+      var authEyebrow = document.getElementById("auth-eyebrow");
+      var loginTitle = document.getElementById("login-title");
+      var authSubtitle = document.getElementById("auth-subtitle");
+      var toast = document.getElementById("toast");
+      var toastTimer;
+
+      function showToast(message, isError) {
+        toast.textContent = message;
+        toast.classList.toggle("error", !!isError);
+        toast.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.hidden = true; }, 3600);
+      }
+
+      function apiFetch(url, options) {
+        var opts = options || {};
+        var headers = Object.assign({ "Accept": "application/json" }, opts.headers || {});
+        if (opts.body && !headers["Content-Type"]) {
+          headers["Content-Type"] = "application/json";
+        }
+        if (opts.method && opts.method !== "GET" && state.csrfToken) {
+          headers["X-CSRF-Token"] = state.csrfToken;
+        }
+        return fetch(url, Object.assign({}, opts, {
+          headers: headers,
+          credentials: "same-origin",
+          cache: "no-store"
+        })).then(function (response) {
+          return response.text().then(function (text) {
+            var data;
+            try { data = JSON.parse(text); } catch (e) { data = null; }
+            if (!data) {
+              throw new Error("Server returned an unexpected response (" + response.status + "). Ensure PHP is running.");
+            }
+            if (!response.ok || !data.ok) {
+              throw new Error(data.error || ("Request failed (" + response.status + ")"));
+            }
+            return data;
+          });
+        });
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        var normalized = String(iso).replace(" ", "T");
+        var d = new Date(normalized);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " +
+          d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function setAuthScreen(needsSetup) {
+        adminApp.hidden = true;
+        loginScreen.hidden = false;
+        loginMessage.textContent = "";
+        if (needsSetup) {
+          authEyebrow.textContent = "Initial database setup";
+          loginTitle.textContent = "Create admin account";
+          authSubtitle.textContent = "No user credentials exist yet. Create the first administrator login for this site.";
+          loginForm.hidden = true;
+          setupForm.hidden = false;
+        } else {
+          authEyebrow.textContent = "Restricted workspace";
+          loginTitle.textContent = "Admin sign in";
+          authSubtitle.textContent = "Sign in with your database user credentials to manage projects and accounts.";
+          setupForm.hidden = true;
+          loginForm.hidden = false;
+        }
+      }
+
+      function enterWorkspace(user) {
+        state.user = user;
+        loginScreen.hidden = true;
+        adminApp.hidden = false;
+        var initials = (user.full_name || user.username || "AD").slice(0, 2).toUpperCase();
+        document.getElementById("admin-avatar").textContent = initials;
+        document.getElementById("signed-user-label").textContent = user.username + " (" + user.role + ")";
+        var isAdmin = user.role === "admin";
+        document.getElementById("add-user-btn").hidden = !isAdmin;
+        document.getElementById("add-user-inline").hidden = !isAdmin;
+        document.getElementById("users-panel-desc").textContent = isAdmin
+          ? "Create user logins, assign roles, or update passwords."
+          : "Your account profile (only administrators can manage other users).";
+
+        var driverName = (state.dbDriver || "sqlite").toUpperCase();
+        document.getElementById("db-mode-badge").textContent = "PHP · " + driverName + " ONLINE";
+        document.getElementById("db-engine-label").textContent = "PHP · " + driverName;
+        document.getElementById("stat-driver").textContent = driverName;
+
+        loadDashboardData();
+      }
+
+      function setView(view) {
+        state.view = view;
+        var labels = {
+          overview: "Overview",
+          projects: "Projects",
+          users: "Users & Credentials",
+          messages: "Messages",
+          activity: "Activity"
+        };
+        document.getElementById("breadcrumb-view").textContent = labels[view] || "Overview";
+        [].forEach.call(document.querySelectorAll("#admin-nav button"), function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-view") === view);
+        });
+
+        document.getElementById("stats-section").hidden = view !== "overview";
+        document.getElementById("panel-projects").hidden = !(view === "overview" || view === "projects");
+        document.getElementById("panel-users").hidden = !(view === "overview" || view === "users");
+        document.getElementById("panel-messages").hidden = view !== "messages";
+        document.getElementById("panel-lower").hidden = !(view === "overview" || view === "activity");
+        document.getElementById("panel-schema").hidden = view === "activity";
+      }
+
+      [].forEach.call(document.querySelectorAll("#admin-nav button"), function (btn) {
+        btn.addEventListener("click", function () {
+          setView(btn.getAttribute("data-view"));
+        });
+      });
+
+      function renderStats() {
+        var activeProjects = state.projects.filter(function (p) { return p.status === "Active"; }).length;
+        var pendingMessages = state.messages.filter(function (m) { return m.status === "Pending"; }).length;
+        document.getElementById("stat-projects").textContent = String(state.projects.length).padStart(2, "0");
+        document.getElementById("stat-projects-note").textContent = activeProjects + " active on live portfolio";
+        document.getElementById("stat-users").textContent = String(state.users.length).padStart(2, "0");
+        document.getElementById("stat-messages").textContent = String(pendingMessages).padStart(2, "0");
+
+        document.getElementById("nav-projects-count").textContent = String(state.projects.length);
+        document.getElementById("nav-users-count").textContent = String(state.users.length);
+        document.getElementById("nav-messages-count").textContent = String(pendingMessages);
+      }
+
+      function renderProjects() {
+        var tbody = document.getElementById("project-rows");
+        var q = document.getElementById("project-search-admin").value.trim().toLowerCase();
+        var statusFilter = document.getElementById("project-status-filter").value;
+
+        var filtered = state.projects.filter(function (p) {
+          var statusOk = statusFilter === "all" || p.status === statusFilter;
+          var hay = [p.record_code, p.title, p.category, p.type_label, p.description].concat(p.tags || []).join(" ").toLowerCase();
+          return statusOk && (!q || hay.indexOf(q) !== -1);
+        });
+
+        tbody.replaceChildren();
+        filtered.forEach(function (p) {
+          var tr = document.createElement("tr");
+
+          var tdTitle = document.createElement("td");
+          var titleEl = document.createElement("div");
+          titleEl.className = "record-name";
+          titleEl.textContent = p.title;
+          var codeEl = document.createElement("div");
+          codeEl.className = "record-id";
+          codeEl.textContent = p.record_code;
+          var descEl = document.createElement("div");
+          descEl.className = "record-sub";
+          descEl.textContent = p.description.length > 100 ? p.description.slice(0, 100) + "..." : p.description;
+          tdTitle.append(titleEl, codeEl, descEl);
+
+          var tdCat = document.createElement("td");
+          var typeEl = document.createElement("div");
+          typeEl.className = "record-name";
+          typeEl.textContent = p.type_label;
+          var catEl = document.createElement("div");
+          catEl.className = "record-id";
+          catEl.textContent = p.category;
+          tdCat.append(typeEl, catEl);
+
+          var tdTags = document.createElement("td");
+          var chipRow = document.createElement("div");
+          chipRow.className = "chip-row";
+          (p.tags || []).forEach(function (t) {
+            var span = document.createElement("span");
+            span.className = "chip";
+            span.textContent = t;
+            chipRow.appendChild(span);
+          });
+          tdTags.appendChild(chipRow);
+
+          var tdStatus = document.createElement("td");
+          var badge = document.createElement("span");
+          badge.className = "badge " + p.status.toLowerCase();
+          badge.textContent = p.status;
+          tdStatus.appendChild(badge);
+
+          var tdDate = document.createElement("td");
+          tdDate.className = "date";
+          tdDate.textContent = formatDate(p.updated_at);
+
+          var tdActions = document.createElement("td");
+          var actions = document.createElement("div");
+          actions.className = "row-actions";
+          var editBtn = document.createElement("button");
+          editBtn.className = "button small";
+          editBtn.type = "button";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", function () { openProjectDialog(p); });
+
+          var delBtn = document.createElement("button");
+          delBtn.className = "button small danger";
+          delBtn.type = "button";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", function () { deleteProject(p); });
+
+          actions.append(editBtn, delBtn);
+          tdActions.appendChild(actions);
+
+          tr.append(tdTitle, tdCat, tdTags, tdStatus, tdDate, tdActions);
+          tbody.appendChild(tr);
+        });
+
+        if (filtered.length === 0) {
+          var emptyTr = document.createElement("tr");
+          var emptyTd = document.createElement("td");
+          emptyTd.className = "empty";
+          emptyTd.colSpan = 6;
+          emptyTd.textContent = "No matching projects found.";
+          emptyTr.appendChild(emptyTd);
+          tbody.appendChild(emptyTr);
+        }
+        document.getElementById("project-result-count").textContent = "Showing " + filtered.length + " of " + state.projects.length + " projects";
+      }
+
+      function renderUsers() {
+        var tbody = document.getElementById("user-rows");
+        var q = document.getElementById("user-search-admin").value.trim().toLowerCase();
+        var isAdmin = state.user && state.user.role === "admin";
+
+        var filtered = state.users.filter(function (u) {
+          var hay = [u.user_code, u.full_name, u.username, u.email, u.role, u.status].join(" ").toLowerCase();
+          return !q || hay.indexOf(q) !== -1;
+        });
+
+        tbody.replaceChildren();
+        filtered.forEach(function (u) {
+          var tr = document.createElement("tr");
+
+          var tdName = document.createElement("td");
+          var nameEl = document.createElement("div");
+          nameEl.className = "record-name";
+          nameEl.textContent = u.full_name;
+          var codeEl = document.createElement("div");
+          codeEl.className = "record-id";
+          codeEl.textContent = u.user_code;
+          tdName.append(nameEl, codeEl);
+
+          var tdCred = document.createElement("td");
+          var userEl = document.createElement("div");
+          userEl.className = "record-name";
+          userEl.textContent = "@" + u.username;
+          var emailEl = document.createElement("div");
+          emailEl.className = "record-id";
+          emailEl.textContent = u.email;
+          tdCred.append(userEl, emailEl);
+
+          var tdRole = document.createElement("td");
+          var roleBadge = document.createElement("span");
+          roleBadge.className = "badge" + (u.role === "admin" ? " role-admin" : "");
+          roleBadge.textContent = u.role.toUpperCase();
+          tdRole.appendChild(roleBadge);
+
+          var tdStatus = document.createElement("td");
+          var statusBadge = document.createElement("span");
+          statusBadge.className = "badge " + u.status.toLowerCase();
+          statusBadge.textContent = u.status;
+          tdStatus.appendChild(statusBadge);
+
+          var tdLogin = document.createElement("td");
+          tdLogin.className = "date";
+          tdLogin.textContent = u.last_login_at ? formatDate(u.last_login_at) : "Never";
+
+          var tdActions = document.createElement("td");
+          var actions = document.createElement("div");
+          actions.className = "row-actions";
+          if (isAdmin) {
+            var editBtn = document.createElement("button");
+            editBtn.className = "button small";
+            editBtn.type = "button";
+            editBtn.textContent = "Edit / Credentials";
+            editBtn.addEventListener("click", function () { openUserDialog(u); });
+            actions.appendChild(editBtn);
+
+            if (state.user.id !== u.id) {
+              var delBtn = document.createElement("button");
+              delBtn.className = "button small danger";
+              delBtn.type = "button";
+              delBtn.textContent = "Delete";
+              delBtn.addEventListener("click", function () { deleteUser(u); });
+              actions.appendChild(delBtn);
+            }
+          } else {
+            var selfNote = document.createElement("span");
+            selfNote.className = "date";
+            selfNote.textContent = "Current user";
+            actions.appendChild(selfNote);
+          }
+          tdActions.appendChild(actions);
+
+          tr.append(tdName, tdCred, tdRole, tdStatus, tdLogin, tdActions);
+          tbody.appendChild(tr);
+        });
+
+        if (filtered.length === 0) {
+          var emptyTr = document.createElement("tr");
+          var emptyTd = document.createElement("td");
+          emptyTd.className = "empty";
+          emptyTd.colSpan = 6;
+          emptyTd.textContent = "No matching users.";
+          emptyTr.appendChild(emptyTd);
+          tbody.appendChild(emptyTr);
+        }
+        document.getElementById("user-result-count").textContent = "Showing " + filtered.length + " of " + state.users.length + " accounts";
+      }
+
+      function renderMessages() {
+        var tbody = document.getElementById("message-rows");
+        tbody.replaceChildren();
+        state.messages.forEach(function (m) {
+          var tr = document.createElement("tr");
+
+          var tdSender = document.createElement("td");
+          var nameEl = document.createElement("div");
+          nameEl.className = "record-name";
+          nameEl.textContent = m.sender_name;
+          var emailEl = document.createElement("div");
+          emailEl.className = "record-id";
+          emailEl.textContent = m.record_code + " · " + m.sender_email;
+          tdSender.append(nameEl, emailEl);
+
+          var tdMsg = document.createElement("td");
+          var msgEl = document.createElement("div");
+          msgEl.className = "record-sub";
+          msgEl.textContent = m.message;
+          tdMsg.appendChild(msgEl);
+
+          var tdStatus = document.createElement("td");
+          var select = document.createElement("select");
+          select.className = "control";
+          ["Pending", "Reviewed", "Archived"].forEach(function (st) {
+            var opt = document.createElement("option");
+            opt.value = st;
+            opt.textContent = st;
+            opt.selected = m.status === st;
+            select.appendChild(opt);
+          });
+          select.addEventListener("change", function () {
+            apiFetch("api/messages.php", {
+              method: "PUT",
+              body: JSON.stringify({ id: m.id, status: select.value })
+            }).then(function () {
+              showToast("Message status updated.");
+              loadDashboardData();
+            }).catch(function (err) {
+              showToast(err.message, true);
+              renderMessages();
+            });
+          });
+          tdStatus.appendChild(select);
+
+          var tdDate = document.createElement("td");
+          tdDate.className = "date";
+          tdDate.textContent = formatDate(m.created_at);
+
+          var tdActions = document.createElement("td");
+          var actions = document.createElement("div");
+          actions.className = "row-actions";
+          var delBtn = document.createElement("button");
+          delBtn.className = "button small danger";
+          delBtn.type = "button";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", function () {
+            if (!window.confirm("Delete message " + m.record_code + "?")) return;
+            apiFetch("api/messages.php?id=" + encodeURIComponent(m.id), { method: "DELETE" })
+              .then(function () {
+                showToast("Message deleted.");
+                loadDashboardData();
+              })
+              .catch(function (err) { showToast(err.message, true); });
+          });
+          actions.appendChild(delBtn);
+          tdActions.appendChild(actions);
+
+          tr.append(tdSender, tdMsg, tdStatus, tdDate, tdActions);
+          tbody.appendChild(tr);
+        });
+
+        if (state.messages.length === 0) {
+          var emptyTr = document.createElement("tr");
+          var emptyTd = document.createElement("td");
+          emptyTd.className = "empty";
+          emptyTd.colSpan = 5;
+          emptyTd.textContent = "No contact messages saved yet.";
+          emptyTr.appendChild(emptyTd);
+          tbody.appendChild(emptyTr);
+        }
+        document.getElementById("message-result-count").textContent = state.messages.length + " total messages";
+      }
+
+      function renderActivity() {
+        var list = document.getElementById("activity-list");
+        list.replaceChildren();
+        if (state.activity.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No activity recorded yet.";
+          list.appendChild(empty);
+          return;
+        }
+        state.activity.slice(0, 10).forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "activity-row";
+          var mark = document.createElement("i");
+          mark.className = "activity-mark";
+          mark.setAttribute("aria-hidden", "true");
+          var copy = document.createElement("div");
+          copy.className = "activity-copy";
+          var title = document.createElement("b");
+          title.textContent = item.action + " (" + item.target_code + ")";
+          var meta = document.createElement("span");
+          meta.textContent = item.actor_name + " · " + formatDate(item.created_at);
+          copy.append(title, meta);
+          row.append(mark, copy);
+          list.appendChild(row);
+        });
+      }
+
+      function loadDashboardData() {
+        return Promise.all([
+          apiFetch("api/projects.php?scope=admin"),
+          apiFetch("api/users.php"),
+          apiFetch("api/messages.php"),
+          apiFetch("api/activity.php?limit=15")
+        ]).then(function (results) {
+          state.projects = results[0].projects || [];
+          state.users = results[1].users || [];
+          state.messages = results[2].messages || [];
+          state.activity = results[3].activity || [];
+          renderStats();
+          renderProjects();
+          renderUsers();
+          renderMessages();
+          renderActivity();
+        }).catch(function (err) {
+          showToast(err.message, true);
+        });
+      }
+
+      /* ---- Project Dialog ---- */
+      var projectDialog = document.getElementById("project-dialog");
+      var projectForm = document.getElementById("project-form");
+      var projectFormError = document.getElementById("project-form-error");
+
+      function openProjectDialog(project) {
+        projectForm.reset();
+        projectFormError.textContent = "";
+        if (project) {
+          document.getElementById("project-dialog-title").textContent = "Edit project · " + project.record_code;
+          document.getElementById("project-submit-btn").textContent = "Save changes";
+          document.getElementById("project-id").value = String(project.id);
+          document.getElementById("project-title").value = project.title;
+          document.getElementById("project-category").value = project.category;
+          document.getElementById("project-type").value = project.type_label;
+          document.getElementById("project-description").value = project.description;
+          document.getElementById("project-tags").value = (project.tags || []).join(", ");
+          document.getElementById("project-status").value = project.status;
+          document.getElementById("project-url").value = project.project_url || "";
+        } else {
+          document.getElementById("project-dialog-title").textContent = "Add new project";
+          document.getElementById("project-submit-btn").textContent = "Add project";
+          document.getElementById("project-id").value = "";
+          document.getElementById("project-category").value = "detection";
+          document.getElementById("project-status").value = "Active";
+        }
+        projectDialog.showModal();
+        document.getElementById("project-title").focus();
+      }
+
+      function deleteProject(project) {
+        if (!window.confirm('Delete project "' + project.title + '" (' + project.record_code + ')?')) return;
+        apiFetch("api/projects.php?id=" + encodeURIComponent(project.id), { method: "DELETE" })
+          .then(function () {
+            showToast("Project deleted.");
+            loadDashboardData();
+          })
+          .catch(function (err) { showToast(err.message, true); });
+      }
+
+      projectForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        projectFormError.textContent = "";
+        var id = document.getElementById("project-id").value;
+        var payload = {
+          title: document.getElementById("project-title").value.trim(),
+          category: document.getElementById("project-category").value.trim().toLowerCase(),
+          type_label: document.getElementById("project-type").value.trim(),
+          description: document.getElementById("project-description").value.trim(),
+          tags: document.getElementById("project-tags").value,
+          status: document.getElementById("project-status").value,
+          project_url: document.getElementById("project-url").value.trim()
+        };
+        if (id) payload.id = Number(id);
+
+        apiFetch("api/projects.php", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
+        }).then(function () {
+          projectDialog.close();
+          showToast(id ? "Project updated." : "Project added to database.");
+          loadDashboardData();
+        }).catch(function (err) {
+          projectFormError.textContent = err.message;
+        });
+      });
+
+      /* ---- User & Credentials Dialog ---- */
+      var userDialog = document.getElementById("user-dialog");
+      var userForm = document.getElementById("user-form");
+      var userFormError = document.getElementById("user-form-error");
+
+      function openUserDialog(user) {
+        userForm.reset();
+        userFormError.textContent = "";
+        var pwd = document.getElementById("user-password");
+        var pwdConfirm = document.getElementById("user-password-confirm");
+        var hint = document.getElementById("user-password-hint");
+
+        if (user) {
+          document.getElementById("user-dialog-title").textContent = "Edit user & credentials · " + user.user_code;
+          document.getElementById("user-submit-btn").textContent = "Save user";
+          document.getElementById("user-id").value = String(user.id);
+          document.getElementById("user-fullname").value = user.full_name;
+          document.getElementById("user-username").value = user.username;
+          document.getElementById("user-email").value = user.email;
+          document.getElementById("user-role").value = user.role;
+          document.getElementById("user-status").value = user.status;
+          pwd.required = false;
+          pwdConfirm.required = false;
+          hint.textContent = "Leave password blank to keep existing credentials, or enter a new password (min 8 chars) to reset it.";
+        } else {
+          document.getElementById("user-dialog-title").textContent = "Add user credentials";
+          document.getElementById("user-submit-btn").textContent = "Create user";
+          document.getElementById("user-id").value = "";
+          document.getElementById("user-role").value = "editor";
+          document.getElementById("user-status").value = "Active";
+          pwd.required = true;
+          pwdConfirm.required = true;
+          hint.textContent = "Enter a password (at least 8 characters) for this user's login credentials.";
+        }
+        userDialog.showModal();
+        document.getElementById("user-fullname").focus();
+      }
+
+      function deleteUser(user) {
+        if (!window.confirm('Delete user "@' + user.username + '" (' + user.user_code + ')?')) return;
+        apiFetch("api/users.php?id=" + encodeURIComponent(user.id), { method: "DELETE" })
+          .then(function () {
+            showToast("User deleted.");
+            loadDashboardData();
+          })
+          .catch(function (err) { showToast(err.message, true); });
+      }
+
+      userForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        userFormError.textContent = "";
+        var id = document.getElementById("user-id").value;
+        var password = document.getElementById("user-password").value;
+        var confirmPwd = document.getElementById("user-password-confirm").value;
+
+        if (password !== confirmPwd) {
+          userFormError.textContent = "Passwords do not match.";
+          return;
+        }
+        if (!id && password.length < 8) {
+          userFormError.textContent = "Password must be at least 8 characters.";
+          return;
+        }
+
+        var payload = {
+          full_name: document.getElementById("user-fullname").value.trim(),
+          username: document.getElementById("user-username").value.trim(),
+          email: document.getElementById("user-email").value.trim(),
+          role: document.getElementById("user-role").value,
+          status: document.getElementById("user-status").value
+        };
+        if (password !== "") payload.password = password;
+        if (id) payload.id = Number(id);
+
+        apiFetch("api/users.php", {
+          method: id ? "PUT" : "POST",
+          body: JSON.stringify(payload)
+        }).then(function () {
+          userDialog.close();
+          showToast(id ? "User credentials updated." : "New user credentials added.");
+          loadDashboardData();
+        }).catch(function (err) {
+          userFormError.textContent = err.message;
+        });
+      });
+
+      /* ---- Change Own Password Dialog ---- */
+      var passwordDialog = document.getElementById("password-dialog");
+      var passwordForm = document.getElementById("password-form");
+      var passwordFormError = document.getElementById("password-form-error");
+
+      document.getElementById("change-my-password").addEventListener("click", function () {
+        passwordForm.reset();
+        passwordFormError.textContent = "";
+        passwordDialog.showModal();
+        document.getElementById("my-current-password").focus();
+      });
+
+      passwordForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        passwordFormError.textContent = "";
+        var currentPassword = document.getElementById("my-current-password").value;
+        var newPassword = document.getElementById("my-new-password").value;
+        var confirmPassword = document.getElementById("my-confirm-password").value;
+        if (newPassword !== confirmPassword) {
+          passwordFormError.textContent = "New passwords do not match.";
+          return;
+        }
+        apiFetch("api/auth.php?action=change-password", {
+          method: "POST",
+          body: JSON.stringify({ current_password: currentPassword, new_password: newPassword })
+        }).then(function () {
+          passwordDialog.close();
+          showToast("Your password has been updated.");
+          loadDashboardData();
+        }).catch(function (err) {
+          passwordFormError.textContent = err.message;
+        });
+      });
+
+      /* ---- Dialog & Button Bindings ---- */
+      document.getElementById("add-project-btn").addEventListener("click", function () { openProjectDialog(null); });
+      document.getElementById("add-user-btn").addEventListener("click", function () { openUserDialog(null); });
+      document.getElementById("add-user-inline").addEventListener("click", function () { openUserDialog(null); });
+      document.getElementById("project-search-admin").addEventListener("input", renderProjects);
+      document.getElementById("project-status-filter").addEventListener("change", renderProjects);
+      document.getElementById("user-search-admin").addEventListener("input", renderUsers);
+
+      [].forEach.call(document.querySelectorAll("[data-close-dialog]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-close-dialog"));
+          if (target) target.close();
+        });
+      });
+      var maintenanceDialog = document.getElementById("maintenance-dialog");
+      [projectDialog, userDialog, passwordDialog, maintenanceDialog].forEach(function (dlg) {
+        dlg.addEventListener("click", function (event) {
+          if (event.target === dlg) dlg.close();
+        });
+      });
+      maintenanceDialog.showModal();
+
+      /* ---- Auth Forms ---- */
+      loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        loginMessage.textContent = "";
+        var submitBtn = document.getElementById("login-submit");
+        submitBtn.disabled = true;
+        apiFetch("api/auth.php?action=login", {
+          method: "POST",
+          body: JSON.stringify({
+            identifier: document.getElementById("login-identifier").value.trim(),
+            password: document.getElementById("login-password").value
+          })
+        }).then(function (data) {
+          document.getElementById("login-password").value = "";
+          state.csrfToken = data.csrfToken || "";
+          enterWorkspace(data.user);
+        }).catch(function (err) {
+          loginMessage.textContent = err.message;
+        }).finally(function () {
+          submitBtn.disabled = false;
+        });
+      });
+
+      setupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        loginMessage.textContent = "";
+        var pwd = document.getElementById("setup-password").value;
+        var confirmPwd = document.getElementById("setup-confirm").value;
+        if (pwd !== confirmPwd) {
+          loginMessage.textContent = "Passwords do not match.";
+          return;
+        }
+        var submitBtn = document.getElementById("setup-submit");
+        submitBtn.disabled = true;
+        apiFetch("api/auth.php?action=setup", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("setup-name").value.trim(),
+            username: document.getElementById("setup-username").value.trim(),
+            email: document.getElementById("setup-email").value.trim(),
+            password: pwd
+          })
+        }).then(function (data) {
+          setupForm.reset();
+          state.csrfToken = data.csrfToken || "";
+          enterWorkspace(data.user);
+          showToast("Initial administrator credentials created.");
+        }).catch(function (err) {
+          loginMessage.textContent = err.message;
+        }).finally(function () {
+          submitBtn.disabled = false;
+        });
+      });
+
+      document.getElementById("signout").addEventListener("click", function () {
+        apiFetch("api/auth.php?action=logout", { method: "POST", body: JSON.stringify({}) })
+          .then(function () {
+            state.user = null;
+            setAuthScreen(false);
+          })
+          .catch(function (err) { showToast(err.message, true); });
+      });
+
+      /* ---- Bootstrap Session ---- */
+      if (window.location.protocol === "file:") {
+        setAuthScreen(false);
+        loginMessage.textContent = "Cannot connect to PHP over file://. Serve this folder with PHP (e.g., php -S localhost:8000 router.php or XAMPP).";
+        document.getElementById("login-submit").disabled = true;
+        return;
+      }
+
+      apiFetch("api/auth.php?action=session")
+        .then(function (data) {
+          state.csrfToken = data.csrfToken || "";
+          state.dbDriver = data.dbDriver || "sqlite";
+          if (data.authenticated && data.user) {
+            enterWorkspace(data.user);
+          } else {
+            setAuthScreen(!!data.needsSetup);
+          }
+        })
+        .catch(function (err) {
+          setAuthScreen(false);
+          loginMessage.textContent = "PHP backend unavailable: " + err.message;
+        });
+    }());
+  </script>
+</body>
+</html>

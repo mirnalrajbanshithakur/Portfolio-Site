@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Energie 3D Studies</title>
+<meta name="description" content="Six 3D clean energy illustrations in four art directions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Figtree:wght@400;550;650&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/explore.css">
+</head>
+<body>
+<header class="wrap site-head">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffc22e"/><path d="M23 6 11 22h8l-2 12 12-17h-8z" fill="#0f2540"/></svg>Energie</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="explore.html" aria-current="page">3D studies</a>
+    <a class="btn small" href="index.html#estimate">Estimate my roof</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>3D illustration studies</h1>
+    <p class="lead">Six clean energy scenes, built from one kit of parts and tested across four art directions and a full day of light.</p>
+  </div>
+  <section class="studio">
+    <div class="viewport" id="viewport">
+      <canvas id="stage" tabindex="0" role="img" aria-labelledby="title about"></canvas>
+      <div class="caption"><h3 id="title"></h3><p id="about"></p></div>
+      <div class="tools">
+        <button type="button" id="spin">Turn</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+    <div class="panel">
+      <fieldset><legend>Scene</legend><div class="choices" id="scenes"></div></fieldset>
+      <fieldset><legend>Art direction</legend><div class="choices" id="styles"></div><p class="note" id="style-note"></p></fieldset>
+      <div>
+        <label class="label" for="hour"><span>Time of day</span><output id="hour-out"></output></label>
+        <input type="range" id="hour" min="0" max="24" step="0.25" value="10.5">
+        <p class="note">Drag the scene to rotate it. Arrow keys work too.</p>
+      </div>
+    </div>
+  </section>
+  <section class="board-block">
+    <div class="head"><h2>Light study</h2><p class="lead">The same model from sunrise to night. Select a frame to open it above.</p></div>
+    <div class="board" id="light-board"></div>
+  </section>
+  <section class="board-block">
+    <div class="head"><h2>Style board</h2><p class="lead">Each row holds one scene in daylight, clay, candy and cobalt.</p></div>
+    <div class="board" id="style-board"></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffc22e"/><path d="M23 6 11 22h8l-2 12 12-17h-8z" fill="#0f2540"/></svg>Energie</a><p>Energie is a concept brand made for a design exploration. It does not sell products or services.</p></div>
+    <p>All 3D art is generated in the browser from code.</p>
+  </div>
+</footer>
+<script src="js/engine/math.js"></script>
+<script src="js/engine/geometry.js"></script>
+<script src="js/engine/node.js"></script>
+<script src="js/engine/renderer.js"></script>
+<script src="js/engine/styles.js"></script>
+<script src="js/engine/stage.js"></script>
+<script src="js/scenes/parts.js"></script>
+<script src="js/scenes/island.js"></script>
+<script src="js/scenes/turbine.js"></script>
+<script src="js/scenes/solar.js"></script>
+<script src="js/scenes/storage.js"></script>
+<script src="js/scenes/charging.js"></script>
+<script src="js/scenes/hydro.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/explore.js"></script>
+</body>
+</html>

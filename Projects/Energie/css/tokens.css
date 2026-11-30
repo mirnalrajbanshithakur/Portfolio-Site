@@ -1,0 +1,18 @@
+/* Colour, type and spacing tokens */
+:root {
+  --bg: #eef4f2; --surface: #ffffff; --ink: #0f2540; --muted: #4d6178; --line: #d2dfde;
+  --sun: #ffc22e; --on-sun: #0f2540; --leaf: #17724f; --blue: #1c58c4; --band: #0f2540; --on-band: #eef4fb; --band-muted: #a9bdd4;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --radius: 22px; --gap: clamp(16px, 2.4vw, 32px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a131f; --surface: #121f31; --ink: #eaf1f8; --muted: #9fb2c7; --line: #25384f;
+    --leaf: #62d39e; --blue: #86b2ff; --band: #16273d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a131f; --surface: #121f31; --ink: #eaf1f8; --muted: #9fb2c7; --line: #25384f;
+  --leaf: #62d39e; --blue: #86b2ff; --band: #16273d; color-scheme: dark;
+}

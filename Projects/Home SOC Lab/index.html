@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home SOC Lab // SIEM &amp; Detection Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-alt: #0f1623;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --sans: system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-exit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--muted);
+      font: 1.5rem/1 var(--sans);
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .project-exit:hover,
+    .project-exit:focus-visible {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      animation: pulse 2s infinite;
+    }
+
+    .dot.alerting {
+      background: var(--crit);
+      box-shadow: 0 0 10px var(--crit);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-family: var(--mono);
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    button.danger:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--crit);
+    }
+
+    /* Metrics Grid */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .card-val {
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+
+    .val-ok { color: var(--ok); }
+    .val-warn { color: var(--warn); }
+    .val-crit { color: var(--crit); }
+
+    /* Main Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Hosts & Rules */
+    .host-item, .rule-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .host-header, .rule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--mono);
+    }
+
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: var(--ok); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+    .badge-crit { background: rgba(239, 68, 68, 0.15); color: var(--crit); }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-family: var(--mono);
+    }
+
+    /* Alerts Feed */
+    .alert-box {
+      border-left: 3px solid var(--crit);
+      background: rgba(239, 68, 68, 0.08);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .alert-box.warn {
+      border-left-color: var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .alert-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ack-btn {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      margin-top: 6px;
+    }
+
+    /* SIEM Console */
+    .console-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input, select {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    input { flex: 1; min-width: 180px; }
+
+    .log-stream {
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 390px;
+      overflow-y: auto;
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .log-line {
+      padding: 5px 6px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.5);
+      display: grid;
+      grid-template-columns: 78px 92px 88px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .log-line:hover { background: rgba(56, 189, 248, 0.05); }
+    .log-time { color: var(--muted); }
+    .log-host { color: var(--accent); }
+    .log-src { color: #a78bfa; }
+    .log-msg { word-break: break-word; }
+    .sev-HIGH { color: var(--crit); font-weight: 600; }
+    .sev-WARN { color: var(--warn); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">
+          <a class="project-exit" href="../../index.html" aria-label="Back to portfolio" title="Back to portfolio">&times;</a>
+          <span id="statusDot" class="dot"></span>
+          <h1>HOME SOC LAB // SIEM COLLECTOR</h1>
+        </div>
+        <div class="subtitle">Virtual Network Telemetry · Windows Sysmon &amp; Linux Auditd · Detection Rules</div>
+      </div>
+      <div class="controls">
+        <button onclick="simulateBruteForce()">⚡ Simulate Brute-Force</button>
+        <button class="danger" onclick="simulatePowerShell()">☠ Simulate Encoded PowerShell</button>
+        <button onclick="toggleStream()" id="streamBtn">⏸ Pause Stream</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="card">
+        <div class="card-label">Events Ingested</div>
+        <div class="card-val" id="totalLogs">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Monitored Endpoints</div>
+        <div class="card-val val-ok">3 / 3 Online</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Active Detection Rules</div>
+        <div class="card-val">2 Enabled</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Open SIEM Alerts</div>
+        <div class="card-val val-ok" id="openAlertsCount">0</div>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- Left Column: Hosts, Alert Rules & Triggered Alerts -->
+      <div style="display: grid; gap: 18px; align-content: start;">
+        <div class="card">
+          <div class="section-title">Virtual Network Hosts</div>
+          <div class="host-item">
+            <div class="host-header">
+              <span>WIN-DC01 (10.10.1.10)</span>
+              <span class="badge badge-ok">SYSMON ACTIVE</span>
+            </div>
+            <div class="meta">Windows Server 2022 · EventID 4625, 1, 4104</div>
+          </div>
+          <div class="host-item">
+            <div class="host-header">
+              <span>WIN-WS02 (10.10.1.24)</span>
+              <span class="badge badge-ok">SYSMON ACTIVE</span>
+            </div>
+            <div class="meta">Windows 11 Pro · Process &amp; PowerShell Logging</div>
+          </div>
+          <div class="host-item">
+            <div class="host-header">
+              <span>UBUNTU-WEB01 (10.10.2.15)</span>
+              <span class="badge badge-ok">SYSLOG / AUDITD</span>
+            </div>
+            <div class="meta">Ubuntu 24.04 LTS · /var/log/auth.log forwarding</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Detection Rules</div>
+          <div class="rule-item">
+            <div class="rule-header">
+              <span>RULE-101: Brute-Force Login</span>
+              <span class="badge badge-warn">THRESHOLD: 5 / 30s</span>
+            </div>
+            <div class="meta">Matches EventID 4625 or SSH Failed Password from single IP</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-header">
+              <span>RULE-102: Suspicious PowerShell</span>
+              <span class="badge badge-crit">SYSMON ID 1 / 4104</span>
+            </div>
+            <div class="meta">Detects -enc / -EncodedCommand / IEX / DownloadString</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>Triggered Alerts</span>
+            <button onclick="clearAlerts()" style="padding: 3px 8px; font-size: 0.72rem;">Clear All</button>
+          </div>
+          <div id="alertsList">
+            <div class="meta">No active alerts. Baseline traffic normal.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live SIEM Log Collector -->
+      <div class="card">
+        <div class="section-title">
+          <span>SIEM Live Log Stream</span>
+          <span class="meta" id="epsLabel">~1 event/sec</span>
+        </div>
+        <div class="console-toolbar">
+          <input type="text" id="searchInput" placeholder="Filter logs (e.g. 4625, powershell, sshd, 10.10...)" oninput="renderLogs()" />
+          <select id="hostFilter" onchange="renderLogs()">
+            <option value="ALL">All Hosts</option>
+            <option value="WIN-DC01">WIN-DC01</option>
+            <option value="WIN-WS02">WIN-WS02</option>
+            <option value="UBUNTU-WEB01">UBUNTU-WEB01</option>
+          </select>
+        </div>
+        <div class="log-stream" id="logStream"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logs = [];
+    const alerts = [];
+    const failedLoginTracker = {};
+    let streaming = true;
+    let totalCount = 0;
+
+    const baselineEvents = [
+      { host: "WIN-DC01", src: "Sysmon:1", sev: "INFO", msg: "Process Create: C:\\Windows\\System32\\svchost.exe -k netsvcs" },
+      { host: "WIN-WS02", src: "Security:4624", sev: "INFO", msg: "An account was successfully logged on (User: m.chaudhary, LogonType: 2)" },
+      { host: "UBUNTU-WEB01", src: "systemd", sev: "INFO", msg: "Started Daily apt download activities." },
+      { host: "UBUNTU-WEB01", src: "sshd", sev: "INFO", msg: "Accepted publickey for deploy from 10.10.1.5 port 51422 ssh2" },
+      { host: "WIN-DC01", src: "DNS-Client", sev: "INFO", msg: "Query for internal.mrnl.lab resolved to 10.10.1.10" },
+      { host: "WIN-WS02", src: "Sysmon:3", sev: "INFO", msg: "Network connection detected: chrome.exe -> 142.250.190.46:443" }
+    ];
+
+    function nowTime() {
+      return new Date().toTimeString().split(" ")[0];
+    }
+
+    function ingestLog(entry) {
+      totalCount++;
+      document.getElementById("totalLogs").textContent = totalCount;
+
+      const logObj = {
+        time: nowTime(),
+        host: entry.host,
+        src: entry.src,
+        sev: entry.sev || "INFO",
+        msg: entry.msg
+      };
+
+      logs.unshift(logObj);
+      if (logs.length > 120) logs.pop();
+
+      evaluateRules(logObj);
+      renderLogs();
+    }
+
+    function evaluateRules(log) {
+      // RULE-101: Brute-Force Detection (5+ failed logins from same IP within 30s)
+      if (log.src === "Security:4625" || log.msg.includes("Failed password")) {
+        const ipMatch = log.msg.match(/(\d+\.\d+\.\d+\.\d+)/);
+        const ip = ipMatch ? ipMatch[1] : "unknown";
+        const now = Date.now();
+
+        if (!failedLoginTracker[ip]) failedLoginTracker[ip] = [];
+        failedLoginTracker[ip] = failedLoginTracker[ip].filter(t => now - t < 30000);
+        failedLoginTracker[ip].push(now);
+
+        if (failedLoginTracker[ip].length === 5) {
+          triggerAlert(
+            "HIGH",
+            "RULE-101: Brute-Force Login Detected",
+            `5 failed authentication attempts from ${ip} targeting ${log.host} within 30 seconds.`
+          );
+        }
+      }
+
+      // RULE-102: Suspicious PowerShell Detection
+      if (
+        log.src.includes("PowerShell") ||
+        (log.src === "Sysmon:1" && /powershell\.exe/i.test(log.msg))
+      ) {
+        if (/(-enc|-encodedcommand|downloadstring|iex|hidden)/i.test(log.msg)) {
+          triggerAlert(
+            "CRITICAL",
+            "RULE-102: Suspicious PowerShell Execution",
+            `Obfuscated or download cradle flags detected on ${log.host}: ${log.msg}`
+          );
+        }
+      }
+    }
+
+    function triggerAlert(severity, title, details) {
+      alerts.unshift({
+        id: Date.now() + Math.random(),
+        time: nowTime(),
+        severity,
+        title,
+        details
+      });
+      renderAlerts();
+    }
+
+    function acknowledgeAlert(id) {
+      const idx = alerts.findIndex(a => a.id === id);
+      if (idx !== -1) alerts.splice(idx, 1);
+      renderAlerts();
+    }
+
+    function clearAlerts() {
+      alerts.length = 0;
+      renderAlerts();
+    }
+
+    function renderAlerts() {
+      const container = document.getElementById("alertsList");
+      const countEl = document.getElementById("openAlertsCount");
+      const dotEl = document.getElementById("statusDot");
+
+      countEl.textContent = alerts.length;
+      if (alerts.length > 0) {
+        countEl.className = "card-val val-crit";
+        dotEl.classList.add("alerting");
+      } else {
+        countEl.className = "card-val val-ok";
+        dotEl.classList.remove("alerting");
+        container.innerHTML = `<div class="meta">No active alerts. Baseline traffic normal.</div>`;
+        return;
+      }
+
+      container.innerHTML = alerts.map(a => `
+        <div class="alert-box ${a.severity === "HIGH" ? "warn" : ""}">
+          <div class="alert-head">
+            <span>[${a.severity}] ${a.title}</span>
+            <span>${a.time}</span>
+          </div>
+          <div>${a.details}</div>
+          <button class="ack-btn" onclick="acknowledgeAlert(${a.id})">✓ Acknowledge &amp; Close</button>
+        </div>
+      `).join("");
+    }
+
+    function renderLogs() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const host = document.getElementById("hostFilter").value;
+      const stream = document.getElementById("logStream");
+
+      const filtered = logs.filter(l => {
+        const matchesHost = host === "ALL" || l.host === host;
+        const matchesQuery =
+          !query ||
+          l.msg.toLowerCase().includes(query) ||
+          l.src.toLowerCase().includes(query) ||
+          l.host.toLowerCase().includes(query);
+        return matchesHost && matchesQuery;
+      });
+
+      stream.innerHTML = filtered.map(l => `
+        <div class="log-line">
+          <span class="log-time">${l.time}</span>
+          <span class="log-host">${l.host}</span>
+          <span class="log-src">${l.src}</span>
+          <span class="log-msg sev-${l.sev}">${l.msg}</span>
+        </div>
+      `).join("");
+    }
+
+    // Attack Simulations
+    function simulateBruteForce() {
+      const attackerIP = "203.0.113." + Math.floor(Math.random() * 200 + 10);
+      const isLinux = Math.random() > 0.5;
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          if (isLinux) {
+            ingestLog({
+              host: "UBUNTU-WEB01",
+              src: "sshd",
+              sev: "WARN",
+              msg: `Failed password for invalid user admin from ${attackerIP} port ${42000 + i} ssh2`
+            });
+          } else {
+            ingestLog({
+              host: "WIN-DC01",
+              src: "Security:4625",
+              sev: "WARN",
+              msg: `An account failed to log on. TargetUserName: Administrator, IpAddress: ${attackerIP}`
+            });
+          }
+        }, i * 220);
+      }
+    }
+
+    function simulatePowerShell() {
+      ingestLog({
+        host: "WIN-WS02",
+        src: "Sysmon:1",
+        sev: "HIGH",
+        msg: `Process Create: powershell.exe -NoP -NonI -W Hidden -EncodedCommand JABjAGwAaQBlAG4AdAAgAD0AIABOAGUAdwAtAE8AYgBqAGUAYwB0ACAAUwB5AHMAdABlAG0ALgBOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0AA==`
+      });
+    }
+
+    function toggleStream() {
+      streaming = !streaming;
+      document.getElementById("streamBtn").textContent = streaming ? "⏸ Pause Stream" : "▶ Resume Stream";
+    }
+
+    // Seed initial logs & start live stream
+    for (let i = 0; i < 6; i++) {
+      ingestLog(baselineEvents[i % baselineEvents.length]);
+    }
+
+    setInterval(() => {
+      if (!streaming) return;
+      const sample = baselineEvents[Math.floor(Math.random() * baselineEvents.length)];
+      ingestLog(sample);
+    }, 1600);
+  </script>
+</body>
+</html>
